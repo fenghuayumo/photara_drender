@@ -1,7 +1,11 @@
 // Optional CLI wrapper around the in-memory photara_mesh API.
 // Uses CGAL (GPL-3.0-or-later/commercial) and is not linked into photara_drender.
 
+#if __has_include(<CGAL/IO/polygon_mesh_io.h>)
 #include <CGAL/IO/polygon_mesh_io.h>
+#else
+#include <CGAL/boost/graph/IO/polygon_mesh_io.h>
+#endif
 #include <CGAL/IO/polygon_soup_io.h>
 #include <CGAL/Exact_predicates_inexact_constructions_kernel.h>
 #include <CGAL/Surface_mesh.h>
